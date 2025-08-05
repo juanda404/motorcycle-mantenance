@@ -1,12 +1,16 @@
 import './App.css'
+import { BrowserRouter } from 'react-router-dom'
+import AppRoutes from './routes/AppRoutes'
 
 function App() {
 
   return (
     <>
-      <div>
-        <h1>Motorcycle Maintenance App</h1>
-      </div>
+      <BrowserRouter>
+        <div className='min-h-screen bg-gray-50'>
+          <AppRoutes/>
+        </div>
+      </BrowserRouter>
     </>
   )
 }
