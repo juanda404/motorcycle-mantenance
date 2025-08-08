@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../services/supabaseClient";
 
 
 function Login() {
@@ -11,7 +12,7 @@ function Login() {
   const handleLogin = async (e) =>{
     e.preventDefault()
     setError()
-    const {data, error } = await supabase.auth.signWithPassword({
+    const {data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
