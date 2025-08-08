@@ -12,8 +12,8 @@ function AppRoutes(){
             <Route path="/" element={<Login/>} />
             <Route path="/register" element={<Register/>} />
             <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
-            <Route path="/add-maintenance" element= {<AddMaintenance/>} />
-            <Route path="/edit-maintenance" element={<EditMaintenance/>} />
+            <Route path="/add-maintenance" element= {<PrivateRoute><AddMaintenance/></PrivateRoute>} />
+            <Route path="/edit-maintenance" element={<PrivateRoute><EditMaintenance/></PrivateRoute>} />
         </Routes>
     )
 }
