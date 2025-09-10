@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../services/supabaseClient";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 
 export default function Dashboard(){
@@ -32,34 +33,57 @@ export default function Dashboard(){
     }
     setLoading(false)
   }
-    if (loading) return <p>Loading...</p>
+    if (loading) return <p className="text-center text-gray-500">Loading...</p>
+
+    async function handleLogout() {
+      const { error } = await supabase.auth.signOut()
+      if (error) {
+        console.error("Error logging out:", error.message)
+        toast.error("Logout failed. Try again.");
+      }else{
+        toast.success("Logged out successfully! 👋");
+        navigate("/")
+      }
+    }
 
       return (
-      <div style={{ padding: "1rem" }}>
-      <h1>Maintenance Dashboard</h1>
+      <div className="max-w-4xl mx-auto p-6">
+      <h1 className="text-3xl font-bold text-gray-800 mb-6">Maintenance Dashboard</h1>
+        {/* Botón para agregar registros */}
+        <button onClick={() => navigate("/add-maintenance")} 
+          className="mb-6 px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+             Add Maintenance
+        </button>
+        <button onClick={handleLogout}
+          className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow" >
+            Logout
+        </button>
+
       {records.length === 0 ? (
-        <p>No maintenance records yet.</p>
+        <p className="text-gray-600">No maintenance records yet.</p>
       ) : (
-        <table border="1" cellPadding="8" style={{ width: "100%", borderCollapse: "collapse" }}>
+        <div className="overflow-x-auto shadow rounded-lg">
+        <table className="min-w-full bg-white border border-gray-200">
           <thead>
-            <tr>
-              <th>Date</th>
-              <th>Mileage</th>
-              <th>Type</th>
-              <th>Notes</th>
+            <tr className="bg-gray-100 text-gray-700">
+              <th className="py-3 px-4 border-b text-left">Date</th>
+              <th className="py-3 px-4 border-b text-left">Mileage</th>
+              <th className="py-3 px-4 border-b text-left">Type</th>
+              <th className="py-3 px-4 border-b text-left">Notes</th>
             </tr>
           </thead>
           <tbody>
             {records.map((record) => (
-              <tr key={record.id}>
-                <td>{record.date}</td>
-                <td>{record.mileage}</td>
-                <td>{record.type}</td>
-                <td>{record.notes || "—"}</td>
+              <tr key={record.id} className="hover:bg-gray-50">
+                <td className="py-2 px-4 border-b">{record.date}</td>
+                <td className="py-2 px-4 border-b">{record.mileage}</td>
+                <td className="py-2 px-4 border-b">{record.type}</td>
+                <td className="py-2 px-4 border-b">{record.notes || "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );
