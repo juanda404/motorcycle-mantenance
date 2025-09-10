@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../services/supabaseClient";
+import toast from "react-hot-toast";
 
 
 export default function AddMaintenance() {
@@ -28,7 +29,9 @@ export default function AddMaintenance() {
 
     if (error){
       setError(error.message)
+       toast.error("Failed to add maintenance record ❌")
     }else{
+      toast.success("Maintenance record saved ✅");
       navigate("/dashboard")
     }
   }
