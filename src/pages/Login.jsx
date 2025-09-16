@@ -19,7 +19,7 @@ function Login() {
     if(error){
       setError(error.message)
     }else{
-      navigate('/add-maintenance')
+      navigate('/dashboard')
     }
   }
 

@@ -70,6 +70,7 @@ export default function Dashboard(){
               <th className="py-3 px-4 border-b text-left">Mileage</th>
               <th className="py-3 px-4 border-b text-left">Type</th>
               <th className="py-3 px-4 border-b text-left">Notes</th>
+              <th className="py-3 px-4 border-b text-left">Update</th>
             </tr>
           </thead>
           <tbody>
@@ -79,6 +80,11 @@ export default function Dashboard(){
                 <td className="py-2 px-4 border-b">{record.mileage}</td>
                 <td className="py-2 px-4 border-b">{record.type}</td>
                 <td className="py-2 px-4 border-b">{record.notes || "—"}</td>
+                <td className="py-2 px-4 border-b">
+                  <button onClick={() => navigate(`/edit-maintenance/${record.id}`)} className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded mr-2">
+                    Edit
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
