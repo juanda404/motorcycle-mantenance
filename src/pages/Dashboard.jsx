@@ -46,6 +46,21 @@ export default function Dashboard(){
       }
     }
 
+  async function handleDelete(id) {
+  const { error } = await supabase
+    .from("maintenance_logs")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error(error);
+    toast.error("Failed to delete record ❌")
+  } else {
+    toast.success("Record deleted 🗑️")
+    setRecords((prevRecords) => prevRecords.filter((record) => record.id !== id))
+  }
+}
+
       return (
       <div className="max-w-4xl mx-auto p-6">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">Maintenance Dashboard</h1>
@@ -71,6 +86,7 @@ export default function Dashboard(){
               <th className="py-3 px-4 border-b text-left">Type</th>
               <th className="py-3 px-4 border-b text-left">Notes</th>
               <th className="py-3 px-4 border-b text-left">Update</th>
+               <th className="py-3 px-4 border-b text-left">Delete</th>
             </tr>
           </thead>
           <tbody>
@@ -83,6 +99,12 @@ export default function Dashboard(){
                 <td className="py-2 px-4 border-b">
                   <button onClick={() => navigate(`/edit-maintenance/${record.id}`)} className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded mr-2">
                     Edit
+                  </button>
+                </td>
+                <td className="py-2 px-4 border-b">
+                  <button onClick={() => handleDelete(record.id)}
+                  className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition">
+                      Delete
                   </button>
                 </td>
               </tr>
