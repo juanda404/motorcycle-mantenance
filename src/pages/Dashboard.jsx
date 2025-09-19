@@ -73,11 +73,38 @@ export default function Dashboard(){
           className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow" >
             Logout
         </button>
-
       {records.length === 0 ? (
         <p className="text-gray-600">No maintenance records yet.</p>
       ) : (
-        <div className="overflow-x-auto shadow rounded-lg">
+        <div>
+              {/* Vista móvil: cards */}
+    <div className="md:hidden space-y-4">
+      {records.map((record) => (
+        <div key={record.id} className="p-4 border rounded-lg shadow bg-white">
+          <p><span className="font-semibold">Date:</span> {record.date}</p>
+          <p><span className="font-semibold">Mileage:</span> {record.mileage}</p>
+          <p><span className="font-semibold">Type:</span> {record.type}</p>
+          <p><span className="font-semibold">Notes:</span> {record.notes || "—"}</p>
+          <div className="mt-2 flex gap-2">
+            <button 
+              onClick={() => navigate(`/edit-maintenance/${record.id}`)} 
+              className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm"
+            >
+              Edit
+            </button>
+            <button 
+              onClick={() => handleDelete(record.id)} 
+              className="flex-1 bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+
+        <div className="hidden md:block overflow-x-auto shadow rounded-lg">
         <table className="min-w-full bg-white border border-gray-200">
           <thead>
             <tr className="bg-gray-100 text-gray-700">
@@ -112,6 +139,8 @@ export default function Dashboard(){
           </tbody>
         </table>
         </div>
+        </div>
+
       )}
     </div>
   );
